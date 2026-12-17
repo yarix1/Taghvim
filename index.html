@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تقویم شمسی</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1456c8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تقویم">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#2e9e5b;--b:#e6f6ec;--on:#fff;--bg:#fbfaf7;--tx:#1d2330;--mu:#6b7385;--red:#d6303a;--ln:#e7e4dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif}
+#app{display:flex;flex-direction:column;height:100%;max-width:640px;margin:auto}
+header{background:var(--a);color:var(--on);padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;transition:background .4s}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:36px;height:36px;border-radius:9px}
+.top h1{font-size:20px;font-weight:800;margin:0;flex:1}
+.top h1 small{display:block;font-size:12px;font-weight:400;opacity:.85}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ib{width:36px;height:36px;border-radius:50%;background:#ffffff30;color:var(--on);font-size:18px}
+.seg{display:flex;background:#00000020;border-radius:12px;padding:3px;margin-top:10px}
+.seg button{flex:1;padding:7px 0;border-radius:10px;font-weight:600;color:var(--on);opacity:.8}
+.seg button.on{background:var(--bg);color:var(--tx);opacity:1}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.nav h2{margin:0;font-size:18px;font-weight:800;text-align:center;flex:1}
+.nav h2 small{display:block;font-size:12px;color:var(--mu);font-weight:400}
+.nav button{width:38px;height:38px;border-radius:50%;background:var(--b);color:var(--a);font-size:18px;font-weight:800}
+main{flex:1;overflow:auto;padding:0 10px 14px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wh{text-align:center;font-size:12px;color:var(--mu);padding:4px 0}.wh.f{color:var(--red)}
+.c{aspect-ratio:1/1.15;border-radius:12px;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;font-size:16px;position:relative}
+.c.e{visibility:hidden}.c.h,.c.f{color:var(--red)}
+.c.t{background:var(--a);color:var(--on);border-color:var(--a)}
+.c.s{outline:2px solid var(--a)}
+.c small{font-size:9px;font-weight:400;color:var(--mu)}.c.t small{color:var(--on)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--a)}
+.dots i.n{background:#e68a00}.dots i.q{background:#7b3fe4}.dots i.h{background:var(--red)}
+.c.t .dots i{outline:1px solid #fff9}
+.lg{display:flex;gap:12px;font-size:11px;color:var(--mu);padding:10px 4px;flex-wrap:wrap}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+.row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.row .d{min-width:48px;text-align:center;font-weight:800;font-size:22px;line-height:1.1}.row .d small{display:block;font-size:11px;font-weight:400;color:var(--mu)}
+.row.t .d{color:var(--a)}.row.f .d{color:var(--red)}
+.row ul{margin:0;padding:0;list-style:none;flex:1;font-size:13px}.row li{padding:2px 0}
+.tag{font-size:11px;border-radius:8px;padding:1px 7px;margin-left:5px;background:var(--b);color:var(--a)}
+.tag.h{background:#fde8ea;color:var(--red)}.tag.n{background:#fff1d9;color:#a05c00}.tag.q{background:#efe6fd;color:#6a2fd1}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--mu);font-weight:600}
+.it{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--ln);gap:8px}.it:first-of-type{border-top:0}
+.it .x{color:var(--red);font-size:18px}
+.big{font-size:26px;font-weight:800}
+.btn{background:var(--a);color:var(--on);border-radius:12px;padding:10px 16px;font-weight:600}
+.btn.o{background:var(--b);color:var(--a)}
+nav.tabs{display:flex;border-top:1px solid var(--ln);background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;padding:9px 0;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:1px}
+nav.tabs button span{font-size:20px}nav.tabs button.on{color:var(--a);font-weight:800}
+#shade{position:fixed;inset:0;background:#0006;display:none;z-index:5}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:85%;overflow:auto;z-index:6;transform:translateY(105%);transition:transform .25s}
+#sheet.o{transform:none}
+#sheet h2{margin:0;font-size:20px}#sheet .sub{font-size:12px;color:var(--mu);margin:2px 0 12px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;background:#fff;margin-bottom:8px;color:var(--tx)}
+label{font-size:12px;color:var(--mu)}
+.two{display:flex;gap:8px}.two>div{flex:1}
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translate(-50%,-150%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;transition:transform .3s;font-size:14px}
+#toast.o{transform:translate(-50%,0)}
+.mu{color:var(--mu);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><img src="icon-192.png" alt="">
+ <h1 id="ttl">تقویم</h1>
+ <button class="ib" onclick="openQ()" title="قسطینو">💳</button>
+ <button class="ib" onclick="openSet()" title="تنظیمات">⚙️</button></div>
+ <div class="seg" id="seg"><button data-v="m">ماهانه</button><button data-v="w">هفتگی</button><button data-v="d">روزانه</button></div>
+</header>
+<div class="nav" id="nav"></div>
+<main id="main"></main>
+<nav class="tabs"><button id="t1" class="on" onclick="tab('c')"><span>📅</span>تقویم</button><button id="t2" onclick="tab('w')"><span>⛅</span>هواشناسی</button></nav>
+</div>
+<div id="shade" onclick="closeSheet()"></div><div id="sheet"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),FA='۰۱۲۳۴۵۶۷۸۹',fa=n=>String(n).replace(/\d/g,d=>FA[d]);
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],WS=['ش','ی','د','س','چ','پ','ج'];
+const HM=['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'];
+const SEAS=[['#2e9e5b','#e6f6ec','#fff','#2e9e5b'],['#f0b400','#fff6d9','#3a2a00','#a87d00'],['#d2551f','#fdece3','#fff','#d2551f'],['#2f6fd0','#e6effc','#fff','#2f6fd0']];
+/* ---- Jalali conversion ---- */
+function toJ(gy,gm,gd){const t=[0,31,59,90,120,151,181,212,243,273,304,334],g2=gm>2?gy+1:gy;let d=355666+365*gy+Math.floor((g2+3)/4)-Math.floor((g2+99)/100)+Math.floor((g2+399)/400)+gd+t[gm-1],jy=-1595+33*Math.floor(d/12053);d%=12053;jy+=4*Math.floor(d/1461);d%=1461;if(d>365){jy+=Math.floor((d-1)/365);d=(d-1)%365}
+ return {y:jy,m:d<186?1+Math.floor(d/31):7+Math.floor((d-186)/30),d:1+(d<186?d%31:(d-186)%30)}}
+function toG(jy,jm,jd){jy+=1595;let d=-355668+365*jy+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186),gy=400*Math.floor(d/146097);d%=146097;
+ if(d>36524){gy+=100*Math.floor(--d/36524);d%=36524;if(d>=365)d++}gy+=4*Math.floor(d/1461);d%=1461;if(d>365){gy+=Math.floor((d-1)/365);d=(d-1)%365}
+ let gd=d+1;const s=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;for(;gm<13&&gd>s[gm];gm++)gd-=s[gm];return [gy,gm,gd]}
+const gdate=(y,m,d)=>{const g=toG(y,m,d);return new Date(g[0],g[1]-1,g[2],12)};
+const jd2=d=>toJ(d.getFullYear(),d.getMonth()+1,d.getDate());
+const jLen=(y,m)=>m<=6?31:m<=11?30:(jd2(gdate(y,12,30)).d===30?30:29);
+const wi=d=>(d.getDay()+1)%7,K=(y,m,d)=>y+'-'+m+'-'+d;
+/* ---- occasions ---- */
+const SOL={'1-1':['آغاز نوروز',1],'1-2':['عید نوروز',1],'1-3':['عید نوروز',1],'1-4':['عید نوروز',1],'1-12':['روز جمهوری اسلامی',1],'1-13':['سیزده‌بدر',1],'1-25':['بزرگداشت فردوسی'],'2-1':['بزرگداشت سعدی'],'2-10':['روز ملی خلیج فارس'],'2-12':['روز معلم'],'2-28':['بزرگداشت خیام'],'3-14':['رحلت امام خمینی',1],'3-15':['قیام ۱۵ خرداد',1],'7-8':['بزرگداشت مولوی'],'7-20':['بزرگداشت حافظ'],'9-16':['روز دانشجو'],'9-30':['شب یلدا'],'11-22':['پیروزی انقلاب اسلامی',1],'12-15':['روز درختکاری'],'12-29':['ملی شدن صنعت نفت',1]};
+const LUN={'1-9':['تاسوعای حسینی',1],'1-10':['عاشورای حسینی',1],'2-20':['اربعین حسینی',1],'2-28':['رحلت پیامبر و شهادت امام حسن',1],'2-30':['شهادت امام رضا',1],'3-17':['میلاد پیامبر و امام صادق',1],'6-3':['شهادت حضرت فاطمه',1],'6-20':['ولادت حضرت فاطمه، روز مادر'],'7-13':['ولادت امام علی، روز پدر',1],'7-27':['مبعث پیامبر',1],'8-15':['نیمه شعبان',1],'9-21':['شهادت امام علی'],'10-1':['عید فطر',1],'10-2':['تعطیل عید فطر',1],'10-25':['شهادت امام صادق',1],'12-10':['عید قربان',1],'12-18':['عید غدیر خم',1]};
+/* ---- state ---- */
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let S=Object.assign({qUrl:'',qKey:'',city:'35.69,51.39,تهران',hoff:0},ld('tq_set',{})),N=ld('tq_notes',[]);
+const sv=()=>{localStorage.tq_set=JSON.stringify(S);localStorage.tq_notes=JSON.stringify(N)};
+const now=new Date(),TD=jd2(now);let cur={...TD},view='m',tb='c',sel=null;
+const hf=new Intl.DateTimeFormat('en-US-u-ca-islamic-civil',{day:'numeric',month:'numeric',year:'numeric'});
+function hij(d){const x=new Date(d.getTime()+S.hoff*864e5),p={};hf.formatToParts(x).forEach(o=>p[o.type]=+o.value);return {y:p.year,m:p.month,d:p.day}}
+const gf=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
+/* ---- qestino ---- */
+let QC=null;
+function qItems(){if(QC)return QC;const out=[];let raw=null;
+ if(S.qKey)raw=localStorage.getItem(S.qKey);else for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/qest|قسط|install|loan/i.test(k)){raw=localStorage.getItem(k);break}}
+ try{const pick=(o,r)=>{for(const k in o)if(r.test(k)&&o[k]!=null&&typeof o[k]!=='object')return o[k]};
+ const pd=v=>{if(v==null)return null;let m=String(v).match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(m){let y=+m[1];return y<1700?{y,m:+m[2],d:+m[3]}:toJ(y,+m[2],+m[3])}
+  if(typeof v==='number'&&v>1e9)return jd2(new Date(v));return null};
+ (function w(o){if(!o||typeof o!=='object')return;if(!Array.isArray(o)){const dt=pd(pick(o,/due|date|start|تاریخ/i)),am=pick(o,/amount|price|pay|مبلغ|قسط/i);
+  if(dt&&am!=null){const n=Math.max(1,+pick(o,/count|months|num|تعداد/i)||1),t=pick(o,/name|title|desc|عنوان|نام/i)||'قسط';let y=dt.y,m=dt.m;
+   for(let i=0;i<n;i++){out.push({key:K(y,m,Math.min(dt.d,jLen(y,m))),t,a:am});if(++m>12){m=1;y++}}return}}
+  Object.values(o).forEach(w)})(JSON.parse(raw))}catch(e){}
+ return QC=out}
+/* ---- day data ---- */
+function info(y,m,d){const g=gdate(y,m,d),h=hij(g),ev=[],s=SOL[m+'-'+d],l=LUN[h.m+'-'+h.d];
+ if(s)ev.push({t:s[0],h:s[1]});if(l)ev.push({t:l[0],h:l[1]});const k=K(y,m,d);
+ return {g,h,ev,k,notes:N.filter(n=>n.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),q:qItems().filter(i=>i.key===k),f:wi(g)===6,hol:ev.some(e=>e.h)||wi(g)===6}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dots=i=>'<div class="dots">'+(i.ev.some(e=>e.h)?'<i class="h"></i>':i.ev.length?'<i></i>':'')+(i.notes.length?'<i class="n"></i>':'')+(i.q.length?'<i class="q"></i>':'')+'</div>';
+const same=(a,b)=>a.y===b.y&&a.m===b.m&&a.d===b.d;
+/* ---- render ---- */
+function theme(){const s=SEAS[Math.floor((cur.m-1)/3)],r=document.documentElement.style;r.setProperty('--a',s[0]);r.setProperty('--b',s[1]);r.setProperty('--on',s[2]);document.querySelector('meta[name=theme-color]').content=s[0]}
+function render(){theme();$('#seg').style.display=tb==='c'?'flex':'none';$('#nav').style.display=tb==='c'?'flex':'none';
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ $('#t1').classList.toggle('on',tb==='c');$('#t2').classList.toggle('on',tb==='w');
+ $('#ttl').innerHTML='تقویم شمسی<small>'+WD[wi(now)]+' '+fa(TD.d)+' '+MN[TD.m-1]+' '+fa(TD.y)+'</small>';
+ if(tb==='w'){weather();return}
+ const g=gdate(cur.y,cur.m,cur.d);let t,sb;
+ if(view==='m'){const a=gdate(cur.y,cur.m,1),b=gdate(cur.y,cur.m,jLen(cur.y,cur.m));t=MN[cur.m-1]+' '+fa(cur.y);sb=gf.formatToParts(a).find(p=>p.type==='month').value+' – '+gf.formatToParts(b).find(p=>p.type==='month').value+' '+fa(a.getFullYear())}
+ else if(view==='w'){const s=new Date(g);s.setDate(g.getDate()-wi(g));const e=new Date(s);e.setDate(s.getDate()+6),js=jd2(s),je=jd2(e);t=fa(js.d)+' '+MN[js.m-1]+' تا '+fa(je.d)+' '+MN[je.m-1];sb='هفته‌ی '+fa(js.y)}
+ else{t=WD[wi(g)]+' '+fa(cur.d)+' '+MN[cur.m-1];sb=fa(cur.y)}
+ $('#nav').innerHTML='<button onclick="go(1)">›</button><h2>'+t+'<small>'+sb+'</small></h2><button onclick="go(-1)">‹</button>'+'<button onclick="today()" style="width:auto;padding:0 12px;font-size:13px;margin-right:6px;border-radius:19px">امروز</button>';
+ $('#main').innerHTML=view==='m'?month():view==='w'?week():dayV()}
+function month(){const f=wi(gdate(cur.y,cur.m,1)),L=jLen(cur.y,cur.m);let h='<div class="grid">'+WS.map((w,i)=>'<div class="wh'+(i==6?' f':'')+'">'+w+'</div>').join('');
+ for(let i=0;i<f;i++)h+='<div class="c e"></div>';
+ for(let d=1;d<=L;d++){const i=info(cur.y,cur.m,d),t=same({y:cur.y,m:cur.m,d},TD);h+='<button class="c'+(t?' t':'')+(i.hol?' h':'')+'" onclick="pick('+d+')">'+fa(d)+'<small>'+fa(i.g.getDate())+'</small>'+dots(i)+'</button>'}
+ return h+'</div><div class="lg"><span><i style="background:var(--red)"></i>تعطیل</span><span><i style="background:var(--a)"></i>مناسبت</span><span><i style="background:#e68a00"></i>یادداشت</span><span><i style="background:#7b3fe4"></i>قسط</span></div>'}
+function week(){const g=gdate(cur.y,cur.m,cur.d);g.setDate(g.getDate()-wi(g));let h='';
+ for(let k=0;k<7;k++){const j=jd2(g),i=info(j.y,j.m,j.d),t=same(j,TD);
+  h+='<div class="row'+(t?' t':'')+(i.hol?' f':'')+'" onclick="pickJ('+j.y+','+j.m+','+j.d+')"><div class="d">'+fa(j.d)+'<small>'+WD[wi(g)]+'</small></div><ul>'+
+  (i.ev.map(e=>'<li><span class="tag'+(e.h?' h':'')+'">'+(e.h?'تعطیل':'مناسبت')+'</span>'+e.t+'</li>').join('')+i.notes.map(n=>'<li><span class="tag n">'+fa(n.time||'')+'</span>'+esc(n.title)+'</li>').join('')+i.q.map(q=>'<li><span class="tag q">قسط</span>'+esc(q.t)+' – '+fa(Number(q.a).toLocaleString('en'))+'</li>').join('')||'<li class="mu">—</li>')+'</ul></div>';g.setDate(g.getDate()+1)}return h}
+function dayV(){return '<div class="card">'+detail(info(cur.y,cur.m,cur.d))+'</div>'}
+function detail(i){const j=jd2(i.g);let h='<div class="sub mu">'+gf.format(i.g)+' · '+fa(i.h.d)+' '+HM[i.h.m-1]+' '+fa(i.h.y)+'</div>';
+ h+=(i.f?'<p style="color:var(--red);margin:0 0 8px">جمعه — تعطیل</p>':'')+i.ev.map(e=>'<div class="it"><span>'+e.t+'</span><span class="tag'+(e.h?' h':'')+'">'+(e.h?'تعطیل رسمی':'مناسبت')+'</span></div>').join('');
+ if(i.q.length)h+='<h3 style="margin:12px 0 0;font-size:13px;color:var(--mu)">اقساط (قسطینو)</h3>'+i.q.map(q=>'<div class="it"><span>'+esc(q.t)+'</span><b>'+fa(Number(q.a).toLocaleString('en'))+'</b></div>').join('');
+ h+='<h3 style="margin:12px 0 0;font-size:13px;color:var(--mu)">یادداشت و یادآور</h3>'+(i.notes.length?i.notes.map(n=>'<div class="it"><div><b>'+esc(n.title)+'</b><div class="mu">'+fa(n.time||'')+(n.rm>=0?' · 🔔 '+(n.rm?fa(n.rm)+' دقیقه قبل':'همان لحظه'):'')+(n.note?' · '+esc(n.note):'')+'</div></div><button class="x" onclick="del(\''+n.id+'\')">🗑</button></div>').join(''):'<p class="mu">چیزی ثبت نشده.</p>');
+ return h+'<button class="btn" style="width:100%;margin-top:10px" onclick="addForm('+j.y+','+j.m+','+j.d+')">+ افزودن یادداشت یا یادآور</button>'}
+/* ---- actions ---- */
+function go(n){if(view==='m'){cur.m+=n;if(cur.m>12){cur.m=1;cur.y++}if(cur.m<1){cur.m=12;cur.y--}cur.d=1}else{const g=gdate(cur.y,cur.m,cur.d);g.setDate(g.getDate()+n*(view==='w'?7:1));cur=jd2(g)}render()}
+function today(){cur={...TD};render()}
+function tab(t){tb=t;render()}
+function pick(d){cur.d=d;pickJ(cur.y,cur.m,d)}
+function pickJ(y,m,d){cur={y,m,d};if(view==='w'){view='d';render();return}sheet(info(y,m,d))}
+function sheet(i){const j=jd2(i.g);$('#sheet').innerHTML='<h2>'+WD[wi(i.g)]+' '+fa(j.d)+' '+MN[j.m-1]+' '+fa(j.y)+'</h2>'+detail(i);openSheet()}
+function openSheet(){$('#shade').style.display='block';requestAnimationFrame(()=>$('#sheet').classList.add('o'))}
+function closeSheet(){$('#sheet').classList.remove('o');setTimeout(()=>$('#shade').style.display='none',250)}
+function refresh(){QC=null;render();if($('#sheet').classList.contains('o')&&view!=='d')sheet(info(cur.y,cur.m,cur.d));}
+function addForm(y,m,d){$('#sheet').innerHTML='<h2>یادداشت یا یادآور</h2><div class="sub">'+fa(d)+' '+MN[m-1]+' '+fa(y)+'</div><label>عنوان</label><input id="fT"><div class="two"><div><label>ساعت</label><input id="fH" type="time" value="09:00"></div><div><label>یادآوری</label><select id="fR"><option value="-1">بدون یادآور</option><option value="0">همان لحظه</option><option value="10">۱۰ دقیقه قبل</option><option value="60">۱ ساعت قبل</option><option value="1440">۱ روز قبل</option></select></div></div><label>توضیحات</label><textarea id="fN" rows="2"></textarea><div class="two"><button class="btn" onclick="saveN('+y+','+m+','+d+')">ذخیره</button><button class="btn o" onclick="closeSheet()">انصراف</button></div>';openSheet()}
+function saveN(y,m,d){const t=$('#fT').value.trim();if(!t){$('#fT').focus();return}const rm=+$('#fR').value;
+ N.push({id:'n'+Date.now(),date:K(y,m,d),title:t,time:$('#fH').value,note:$('#fN').value.trim(),rm});sv();if(rm>=0&&window.Notification&&Notification.permission==='default')Notification.requestPermission();
+ toast('ذخیره شد');closeSheet();render()}
+function del(id){N=N.filter(n=>n.id!==id);sv();refresh()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('o');setTimeout(()=>e.classList.remove('o'),4000)}
+function tick(){const t=Date.now(),F=ld('tq_fired',{});N.forEach(n=>{if(n.rm<0||F[n.id])return;const [y,m,d]=n.date.split('-').map(Number),g=gdate(y,m,d),[h,mi]=(n.time||'09:00').split(':');g.setHours(+h,+mi,0,0);
+ if(t>=g-n.rm*6e4&&t<g.getTime()+36e5){F[n.id]=1;toast('🔔 '+n.title);if(window.Notification&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('یادآور تقویم',{body:n.title,icon:'icon-192.png'})).catch(()=>new Notification(n.title))}});localStorage.tq_fired=JSON.stringify(F)}
+function openQ(){if(S.qUrl)window.open(S.qUrl,'_blank');else openSet()}
+function openSet(){$('#sheet').innerHTML='<h2>تنظیمات</h2><div class="sub">اتصال به قسطینو و تنظیم تاریخ قمری</div><label>آدرس اپ قسطینو</label><input id="sQ" dir="ltr" placeholder="https://username.github.io/qestino/" value="'+esc(S.qUrl)+'"><label>کلید داده‌ی قسطینو در حافظه‌ی مرورگر (اختیاری)</label><input id="sK" dir="ltr" placeholder="مثلاً qestino_data" value="'+esc(S.qKey)+'"><label>تنظیم روز قمری (اگر با تقویم رسمی یک روز اختلاف داشت)</label><select id="sH">'+[-1,0,1].map(v=>'<option value="'+v+'"'+(S.hoff===v?' selected':'')+'>'+(v>0?'یک روز جلوتر':v<0?'یک روز عقب‌تر':'بدون تغییر')+'</option>').join('')+'</select><div class="two"><button class="btn" onclick="saveS()">ذخیره</button><button class="btn o" onclick="closeSheet()">بستن</button></div>';openSheet()}
+function saveS(){S.qUrl=$('#sQ').value.trim();S.qKey=$('#sK').value.trim();S.hoff=+$('#sH').value;sv();closeSheet();refresh()}
+/* ---- weather ---- */
+const CITY=[['تهران',35.69,51.39],['مشهد',36.30,59.60],['اصفهان',32.65,51.67],['شیراز',29.59,52.58],['تبریز',38.08,46.29],['اهواز',31.32,48.67],['کرج',35.84,50.94],['رشت',37.28,49.58],['کرمان',30.28,57.08],['یزد',31.90,54.37],['قم',34.64,50.88],['ارومیه',37.55,45.08],['بندرعباس',27.18,56.27],['کرمانشاه',34.31,47.07],['همدان',34.80,48.51],['زاهدان',29.50,60.86],['ساری',36.56,53.06],['سنندج',35.31,46.99]];
+function wc(c){return c==0?['☀️','صاف']:c<=2?['🌤️','نیمه‌ابری']:c==3?['☁️','ابری']:c<=48?['🌫️','مه‌آلود']:c<=57?['🌦️','نم‌نم باران']:c<=67?['🌧️','بارانی']:c<=77?['❄️','برفی']:c<=82?['🌧️','رگبار']:c<=86?['🌨️','بارش برف']:['⛈️','رعد و برق']}
+function weather(){const [la,lo,nm]=S.city.split(',');
+ $('#main').innerHTML='<div class="card"><label>شهر</label><select id="wc" onchange="setCity(this.value)">'+CITY.map(c=>'<option value="'+c.join(',')+'"'+(S.city===c.join(',')?' selected':'')+'>'+c[0]+'</option>').join('')+(CITY.every(c=>c.join(',')!==S.city)?'<option value="'+S.city+'" selected>'+nm+'</option>':'')+'</select><button class="btn o" onclick="myLoc()">📍 موقعیت من</button></div><div id="wb" class="mu" style="padding:10px">در حال دریافت…</div>';
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=10').then(r=>r.json()).then(j=>{localStorage['tq_w_'+S.city]=JSON.stringify(j);wr(j)}).catch(()=>{const c=ld('tq_w_'+S.city,null);if(c){wr(c);toast('آفلاین: آخرین داده‌ی ذخیره‌شده')}else $('#wb').textContent='اتصال اینترنت برقرار نیست.'})}
+function wr(j){if(tb!=='w')return;const c=j.current,w=wc(c.weather_code),D=j.daily;
+ let h='<div class="card" style="text-align:center"><div style="font-size:56px">'+w[0]+'</div><div class="big">'+fa(Math.round(c.temperature_2m))+'°</div><div>'+w[1]+'</div><div class="mu">رطوبت '+fa(c.relative_humidity_2m)+'٪ · باد '+fa(Math.round(c.wind_speed_10m))+' کیلومتر بر ساعت</div></div><div class="card"><h3>پیش‌بینی ۱۰ روز آینده</h3>';
+ D.time.forEach((t,i)=>{const p=t.split('-').map(Number),g=new Date(p[0],p[1]-1,p[2],12),j2=jd2(g),x=wc(D.weather_code[i]);
+  h+='<div class="it"><span style="min-width:92px">'+(i?WD[wi(g)]:'امروز')+'<div class="mu">'+fa(j2.d)+' '+MN[j2.m-1]+'</div></span><span style="font-size:22px">'+x[0]+'</span><span class="mu" style="flex:1;text-align:center">'+x[1]+(D.precipitation_probability_max[i]!=null?'<br>🌧 '+fa(D.precipitation_probability_max[i])+'٪':'')+'</span><b>'+fa(Math.round(D.temperature_2m_max[i]))+'° <span class="mu">'+fa(Math.round(D.temperature_2m_min[i]))+'°</span></b></div>'});
+ $('#wb').outerHTML=h+'</div>'}
+function setCity(v){S.city=v;sv();weather()}
+function myLoc(){navigator.geolocation?.getCurrentPosition(p=>{S.city=p.coords.latitude.toFixed(2)+','+p.coords.longitude.toFixed(2)+',موقعیت من';sv();weather()},()=>toast('اجازه‌ی دسترسی به موقعیت داده نشد'))}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+render();setInterval(tick,20000);tick();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
