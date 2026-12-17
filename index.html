@@ -116,16 +116,12 @@ const hf=new Intl.DateTimeFormat('en-US-u-ca-islamic-civil',{day:'numeric',month
 function hij(d){const x=new Date(d.getTime()+S.hoff*864e5),p={};hf.formatToParts(x).forEach(o=>p[o.type]=+o.value);return {y:p.year,m:p.month,d:p.day}}
 const gf=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
 /* ---- qestino ---- */
-let QC=null;
-function qItems(){if(QC)return QC;const out=[];let raw=null;
- if(S.qKey)raw=localStorage.getItem(S.qKey);else for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/qest|قسط|install|loan/i.test(k)){raw=localStorage.getItem(k);break}}
- try{const pick=(o,r)=>{for(const k in o)if(r.test(k)&&o[k]!=null&&typeof o[k]!=='object')return o[k]};
- const pd=v=>{if(v==null)return null;let m=String(v).match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(m){let y=+m[1];return y<1700?{y,m:+m[2],d:+m[3]}:toJ(y,+m[2],+m[3])}
-  if(typeof v==='number'&&v>1e9)return jd2(new Date(v));return null};
- (function w(o){if(!o||typeof o!=='object')return;if(!Array.isArray(o)){const dt=pd(pick(o,/due|date|start|تاریخ/i)),am=pick(o,/amount|price|pay|مبلغ|قسط/i);
-  if(dt&&am!=null){const n=Math.max(1,+pick(o,/count|months|num|تعداد/i)||1),t=pick(o,/name|title|desc|عنوان|نام/i)||'قسط';let y=dt.y,m=dt.m;
-   for(let i=0;i<n;i++){out.push({key:K(y,m,Math.min(dt.d,jLen(y,m))),t,a:am});if(++m>12){m=1;y++}}return}}
-  Object.values(o).forEach(w)})(JSON.parse(raw))}catch(e){}
+let QC=null;const QT={inst:'قسط',fixed:'هزینه ثابت',inc:'درآمد'},qa=q=>fa(Number(q.a).toLocaleString('en'));
+function qItems(){if(QC)return QC;const out=[];let items=null;
+ const tp=raw=>{try{let o=JSON.parse(raw);if(o&&!Array.isArray(o)&&Array.isArray(o.items))o=o.items;if(Array.isArray(o)&&o.length&&o.every(x=>x&&typeof x==='object'&&'amount' in x&&'day' in x&&'start' in x))return o}catch(e){}return null};
+ if(S.qKey)items=tp(localStorage.getItem(S.qKey));
+ if(!items)for(let i=0;i<localStorage.length&&!items;i++){const k=localStorage.key(i);if(!/^tq_/.test(k))items=tp(localStorage.getItem(k))}
+ (items||[]).forEach(it=>{for(let i=0;i<it.n;i++){const mi=it.start+i,y=Math.floor(mi/12),m=mi%12+1;out.push({key:K(y,m,Math.min(it.day,jLen(y,m))),t:it.title,a:it.amount,type:it.type,paid:!!(it.paid&&it.paid[mi]),i:i+1,n:it.n})}});
  return QC=out}
 /* ---- day data ---- */
 function info(y,m,d){const g=gdate(y,m,d),h=hij(g),ev=[],s=SOL[m+'-'+d],l=LUN[h.m+'-'+h.d];
@@ -150,15 +146,17 @@ function render(){theme();$('#seg').style.display=tb==='c'?'flex':'none';$('#nav
 function month(){const f=wi(gdate(cur.y,cur.m,1)),L=jLen(cur.y,cur.m);let h='<div class="grid">'+WS.map((w,i)=>'<div class="wh'+(i==6?' f':'')+'">'+w+'</div>').join('');
  for(let i=0;i<f;i++)h+='<div class="c e"></div>';
  for(let d=1;d<=L;d++){const i=info(cur.y,cur.m,d),t=same({y:cur.y,m:cur.m,d},TD);h+='<button class="c'+(t?' t':'')+(i.hol?' h':'')+'" onclick="pick('+d+')">'+fa(d)+'<small>'+fa(i.g.getDate())+'</small>'+dots(i)+'</button>'}
- return h+'</div><div class="lg"><span><i style="background:var(--red)"></i>تعطیل</span><span><i style="background:var(--a)"></i>مناسبت</span><span><i style="background:#e68a00"></i>یادداشت</span><span><i style="background:#7b3fe4"></i>قسط</span></div>'}
+ const ms=qItems().filter(q=>q.key.startsWith(cur.y+'-'+cur.m+'-')),sm=f=>fa(ms.filter(f).reduce((t,q)=>t+Number(q.a),0).toLocaleString('en')),out=q=>q.type!=='inc';
+ const sum=ms.length?'<div class="card" style="margin-top:8px"><h3>قسطینو در این ماه</h3><div class="it"><span>پرداختی‌ها (اقساط و هزینه‌ها)</span><b>'+sm(out)+'</b></div><div class="it"><span>هنوز پرداخت نشده</span><b>'+sm(q=>out(q)&&!q.paid)+'</b></div><div class="it"><span>درآمد</span><b>'+sm(q=>q.type==='inc')+'</b></div></div>':'';
+ return h+'</div><div class="lg"><span><i style="background:var(--red)"></i>تعطیل</span><span><i style="background:var(--a)"></i>مناسبت</span><span><i style="background:#e68a00"></i>یادداشت</span><span><i style="background:#7b3fe4"></i>قسطینو</span></div>'+sum}
 function week(){const g=gdate(cur.y,cur.m,cur.d);g.setDate(g.getDate()-wi(g));let h='';
  for(let k=0;k<7;k++){const j=jd2(g),i=info(j.y,j.m,j.d),t=same(j,TD);
   h+='<div class="row'+(t?' t':'')+(i.hol?' f':'')+'" onclick="pickJ('+j.y+','+j.m+','+j.d+')"><div class="d">'+fa(j.d)+'<small>'+WD[wi(g)]+'</small></div><ul>'+
-  (i.ev.map(e=>'<li><span class="tag'+(e.h?' h':'')+'">'+(e.h?'تعطیل':'مناسبت')+'</span>'+e.t+'</li>').join('')+i.notes.map(n=>'<li><span class="tag n">'+fa(n.time||'')+'</span>'+esc(n.title)+'</li>').join('')+i.q.map(q=>'<li><span class="tag q">قسط</span>'+esc(q.t)+' – '+fa(Number(q.a).toLocaleString('en'))+'</li>').join('')||'<li class="mu">—</li>')+'</ul></div>';g.setDate(g.getDate()+1)}return h}
+  (i.ev.map(e=>'<li><span class="tag'+(e.h?' h':'')+'">'+(e.h?'تعطیل':'مناسبت')+'</span>'+e.t+'</li>').join('')+i.notes.map(n=>'<li><span class="tag n">'+fa(n.time||'')+'</span>'+esc(n.title)+'</li>').join('')+i.q.map(q=>'<li><span class="tag q">'+QT[q.type]+'</span>'+esc(q.t)+' – '+qa(q)+(q.paid?' ✓':'')+'</li>').join('')||'<li class="mu">—</li>')+'</ul></div>';g.setDate(g.getDate()+1)}return h}
 function dayV(){return '<div class="card">'+detail(info(cur.y,cur.m,cur.d))+'</div>'}
 function detail(i){const j=jd2(i.g);let h='<div class="sub mu">'+gf.format(i.g)+' · '+fa(i.h.d)+' '+HM[i.h.m-1]+' '+fa(i.h.y)+'</div>';
  h+=(i.f?'<p style="color:var(--red);margin:0 0 8px">جمعه — تعطیل</p>':'')+i.ev.map(e=>'<div class="it"><span>'+e.t+'</span><span class="tag'+(e.h?' h':'')+'">'+(e.h?'تعطیل رسمی':'مناسبت')+'</span></div>').join('');
- if(i.q.length)h+='<h3 style="margin:12px 0 0;font-size:13px;color:var(--mu)">اقساط (قسطینو)</h3>'+i.q.map(q=>'<div class="it"><span>'+esc(q.t)+'</span><b>'+fa(Number(q.a).toLocaleString('en'))+'</b></div>').join('');
+ if(i.q.length)h+='<h3 style="margin:12px 0 0;font-size:13px;color:var(--mu)">قسطینو</h3>'+i.q.map(q=>'<div class="it"><div><b>'+esc(q.t)+'</b><div class="mu">'+QT[q.type]+(q.type==='inst'?' · '+fa(q.i)+' از '+fa(q.n):'')+'</div></div><div style="text-align:left"><b>'+qa(q)+' تومان</b><div class="mu">'+(q.paid?(q.type==='inc'?'✓ دریافت شد':'✓ پرداخت شد'):'⏳ '+(q.type==='inc'?'در انتظار':'پرداخت نشده'))+'</div></div></div>').join('');
  h+='<h3 style="margin:12px 0 0;font-size:13px;color:var(--mu)">یادداشت و یادآور</h3>'+(i.notes.length?i.notes.map(n=>'<div class="it"><div><b>'+esc(n.title)+'</b><div class="mu">'+fa(n.time||'')+(n.rm>=0?' · 🔔 '+(n.rm?fa(n.rm)+' دقیقه قبل':'همان لحظه'):'')+(n.note?' · '+esc(n.note):'')+'</div></div><button class="x" onclick="del(\''+n.id+'\')">🗑</button></div>').join(''):'<p class="mu">چیزی ثبت نشده.</p>');
  return h+'<button class="btn" style="width:100%;margin-top:10px" onclick="addForm('+j.y+','+j.m+','+j.d+')">+ افزودن یادداشت یا یادآور</button>'}
 /* ---- actions ---- */
@@ -180,7 +178,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('o');setTi
 function tick(){const t=Date.now(),F=ld('tq_fired',{});N.forEach(n=>{if(n.rm<0||F[n.id])return;const [y,m,d]=n.date.split('-').map(Number),g=gdate(y,m,d),[h,mi]=(n.time||'09:00').split(':');g.setHours(+h,+mi,0,0);
  if(t>=g-n.rm*6e4&&t<g.getTime()+36e5){F[n.id]=1;toast('🔔 '+n.title);if(window.Notification&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('یادآور تقویم',{body:n.title,icon:'icon-192.png'})).catch(()=>new Notification(n.title))}});localStorage.tq_fired=JSON.stringify(F)}
 function openQ(){if(S.qUrl)window.open(S.qUrl,'_blank');else openSet()}
-function openSet(){$('#sheet').innerHTML='<h2>تنظیمات</h2><div class="sub">اتصال به قسطینو و تنظیم تاریخ قمری</div><label>آدرس اپ قسطینو</label><input id="sQ" dir="ltr" placeholder="https://username.github.io/qestino/" value="'+esc(S.qUrl)+'"><label>کلید داده‌ی قسطینو در حافظه‌ی مرورگر (اختیاری)</label><input id="sK" dir="ltr" placeholder="مثلاً qestino_data" value="'+esc(S.qKey)+'"><label>تنظیم روز قمری (اگر با تقویم رسمی یک روز اختلاف داشت)</label><select id="sH">'+[-1,0,1].map(v=>'<option value="'+v+'"'+(S.hoff===v?' selected':'')+'>'+(v>0?'یک روز جلوتر':v<0?'یک روز عقب‌تر':'بدون تغییر')+'</option>').join('')+'</select><div class="two"><button class="btn" onclick="saveS()">ذخیره</button><button class="btn o" onclick="closeSheet()">بستن</button></div>';openSheet()}
+function openSet(){$('#sheet').innerHTML='<h2>تنظیمات</h2><div class="sub">اتصال به قسطینو و تنظیم تاریخ قمری</div><label>آدرس اپ قسطینو</label><input id="sQ" dir="ltr" placeholder="https://username.github.io/qestino/" value="'+esc(S.qUrl)+'"><label>کلید داده‌ی قسطینو (خالی بگذارید تا خودکار پیدا شود)</label><input id="sK" dir="ltr" placeholder="مثلاً qestino_data" value="'+esc(S.qKey)+'"><label>تنظیم روز قمری (اگر با تقویم رسمی یک روز اختلاف داشت)</label><select id="sH">'+[-1,0,1].map(v=>'<option value="'+v+'"'+(S.hoff===v?' selected':'')+'>'+(v>0?'یک روز جلوتر':v<0?'یک روز عقب‌تر':'بدون تغییر')+'</option>').join('')+'</select><div class="two"><button class="btn" onclick="saveS()">ذخیره</button><button class="btn o" onclick="closeSheet()">بستن</button></div>';openSheet()}
 function saveS(){S.qUrl=$('#sQ').value.trim();S.qKey=$('#sK').value.trim();S.hoff=+$('#sH').value;sv();closeSheet();refresh()}
 /* ---- weather ---- */
 const CITY=[['تهران',35.69,51.39],['مشهد',36.30,59.60],['اصفهان',32.65,51.67],['شیراز',29.59,52.58],['تبریز',38.08,46.29],['اهواز',31.32,48.67],['کرج',35.84,50.94],['رشت',37.28,49.58],['کرمان',30.28,57.08],['یزد',31.90,54.37],['قم',34.64,50.88],['ارومیه',37.55,45.08],['بندرعباس',27.18,56.27],['کرمانشاه',34.31,47.07],['همدان',34.80,48.51],['زاهدان',29.50,60.86],['ساری',36.56,53.06],['سنندج',35.31,46.99]];
@@ -195,6 +193,7 @@ function wr(j){if(tb!=='w')return;const c=j.current,w=wc(c.weather_code),D=j.dai
  $('#wb').outerHTML=h+'</div>'}
 function setCity(v){S.city=v;sv();weather()}
 function myLoc(){navigator.geolocation?.getCurrentPosition(p=>{S.city=p.coords.latitude.toFixed(2)+','+p.coords.longitude.toFixed(2)+',موقعیت من';sv();weather()},()=>toast('اجازه‌ی دسترسی به موقعیت داده نشد'))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){QC=null;render()}});
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 render();setInterval(tick,20000);tick();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
